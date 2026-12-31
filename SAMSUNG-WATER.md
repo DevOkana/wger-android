@@ -19,6 +19,14 @@ En ajustes de sincronización de salud, activar Agua · Samsung Health. Se requi
 
 El conector consulta el día local y los seis anteriores. Guarda el total por día mediante el repositorio de mediciones y PowerSync. Se usa source=user con extra_data.origin de Samsung y un UUID determinista por categoría y día. Las entradas manuales se respetan. Una lectura vacía, cero o permiso revocado no elimina registros antiguos. Si se borran todas las tomas de un día, revisar ese día manualmente. El resumen de resultados corresponde a escrituras locales, no confirma la llegada al servidor.
 
+## Versiones
+
+Las versiones del fork son etiquetas SemVer con prefijo `v` (por ejemplo `v2.2.0-beta.1`); las etiquetas sin prefijo son de wger. La etiqueta fija el nombre de versión y el número de commits fija el versionCode, sin tocar `pubspec.yaml`.
+
+Al subir la etiqueta, el workflow `wger Agua` analiza, prueba y compila en los runners de GitHub. Si todo pasa, crea la release. No usa secretos: su APK es solo de comprobación, con firma de depuración y sin el SDK de Samsung.
+
+Un equipo propio detecta la release, compila la APK con el SDK, la firma y la sube a una tienda F-Droid privada. El SDK, la clave de firma y el token de la tienda están solo en ese equipo. Esa APK no se adjunta a la release porque contiene el SDK. La versión publicada usa el identificador `de.wger.flutter.agua`.
+
 ## Validación física pendiente
 
 Comparar una toma real con el total del reloj, Samsung Health, la vista de mediciones y el API local. Repetir dos sincronizaciones sin cambios, corregir la cantidad en Samsung Health y comprobar que el ID se mantiene. Probar sin red, volver a conectar, revisar la cola PowerSync y verificar que no hay duplicados ni cambios de fecha. Desactivar el interruptor y revocar el permiso para detener futuras lecturas. No eliminar datos ni desinstalar con subidas pendientes.

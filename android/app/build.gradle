@@ -19,12 +19,19 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
+// The Samsung SDK cannot be redistributed: without it (e.g. in GitHub Actions)
+// the app builds with a stub instead of the water connector
+def samsungSdk = file("libs/samsung-health-data.aar")
 
 android {
     namespace = "de.wger.flutter"
     compileSdk = 37
     compileSdkMinor = 0
     ndkVersion "28.2.13676358"
+
+    sourceSets {
+        main.kotlin.srcDir(samsungSdk.exists() ? "src/samsung/kotlin" : "src/sinSamsung/kotlin")
+    }
 
     buildFeatures {
         resValues = true
@@ -61,7 +68,11 @@ android {
     }
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            // Own application id, so this fork installs next to the official app
+            applicationIdSuffix ".agua"
+            resValue "string", "app_name", "wger Agua"
+            // Without the private key (e.g. in GitHub Actions), sign with the debug one
+            signingConfig keystoreProperties['storeFile'] ? signingConfigs.release : signingConfigs.debug
         }
         debug {
             // Own application id and name, so a debug build can sit next to the
@@ -84,7 +95,9 @@ flutter {
 }
 
 dependencies {
-    implementation files("libs/samsung-health-data.aar")
+    if (samsungSdk.exists()) {
+        implementation files(samsungSdk)
+    }
     implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.9.4"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'

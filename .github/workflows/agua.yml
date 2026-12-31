@@ -1,0 +1,74 @@
+name: wger Agua
+on:
+  push:
+    branches: [ master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agua-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  # No secrets here: the APK is signed with a debug key and leaves out the
+  # Samsung SDK. See SAMSUNG-WATER.md for how the real one is published.
+  apk:
+    name: Build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Common flutter setup
+        uses: ./.github/actions/flutter-common
+
+      - name: Test health sync
+        run: flutter test test/features/health
+
+      - name: Build APK
+        env:
+          REF_NAME: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          version="${REF_NAME#v}"
+          flutter build apk --release --target-platform android-arm64 \
+            --build-name="${version:-0.0.0-dev}" --build-number="$(git rev-list --count HEAD)"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wger-agua-sin-samsung
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
+
+  analyze:
+    if: github.ref_type == 'tag'
+    uses: ./.github/workflows/analyze.yml
+
+  tests:
+    if: github.ref_type == 'tag'
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Create release
+    if: github.ref_type == 'tag'
+    needs: [ apk, analyze, tests ]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          prerelease=()
+          [[ "$TAG" != *-* ]] || prerelease=(--prerelease)
+          gh release create "$TAG" --repo "$REPO" --verify-tag --title "wger Agua $TAG" \
+            --notes "APK disponible en la tienda F-Droid privada." "${prerelease[@]}"
