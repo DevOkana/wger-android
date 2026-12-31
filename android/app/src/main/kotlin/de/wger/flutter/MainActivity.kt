@@ -7,6 +7,10 @@ import android.os.Bundle
 import io.flutter.embedding.android.FlutterFragmentActivity
 
 class MainActivity: FlutterFragmentActivity() {
+    override fun configureFlutterEngine(engine: io.flutter.embedding.engine.FlutterEngine) {
+        super.configureFlutterEngine(engine)
+        bindWater(engine.dartExecutor.binaryMessenger)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

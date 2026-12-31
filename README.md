@@ -1,3 +1,7 @@
+## Samsung Health · Agua
+
+Esta rama de pruebas añade la importación opcional del agua de Samsung Health en ml. Requiere Android 10 o superior, la categoría personalizada Agua en wger y acceso autorizado al SDK de Samsung. [Compilación, límites y verificación](SAMSUNG-WATER.md).
+
 # Mobile app for wger
 
 wger is a free, open-source flutter application that manages and tracks/logs

@@ -25,6 +25,7 @@ import 'package:wger/core/shared_preferences.dart';
 import 'package:wger/features/health/models/health_metric.dart';
 import 'package:wger/features/health/providers/health_importer.dart';
 import 'package:wger/features/health/providers/health_repository.dart';
+import 'package:wger/features/health/providers/samsung_water.dart';
 import 'package:wger/features/measurements/providers/measurement_repository.dart';
 
 /// The importer's outcome is part of what this notifier exposes, so it reads
@@ -196,6 +197,7 @@ class HealthSyncNotifier extends _$HealthSyncNotifier {
     }
     _isRunning = true;
     try {
+      await syncSamsungWater(ref.read(measurementRepositoryProvider));
       if (!await PreferenceHelper.instance.getHealthSyncEnabled()) {
         return 0;
       }
