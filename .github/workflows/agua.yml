@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   # No secrets here: the APK is signed with a debug key and leaves out the
-  # Samsung SDK. See SAMSUNG-WATER.md for how the real one is published.
+  # Samsung SDK. See SAMSUNG-HEALTH.md for how the real one is published.
   apk:
     name: Build APK
     runs-on: ubuntu-latest

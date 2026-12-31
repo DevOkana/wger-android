@@ -21,7 +21,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wger/features/account/widgets/settings/health_sync.dart';
 import 'package:wger/features/health/providers/health_repository.dart';
 import 'package:wger/features/health/providers/health_sync.dart';
-import 'package:wger/features/health/providers/samsung_water.dart';
+import 'package:wger/features/health/providers/samsung_health.dart';
 
 import '../../../../helpers/pump_app.dart';
 
@@ -96,29 +96,29 @@ class _ThrowingRetryHealthSyncNotifier extends _FakeHealthSyncNotifier {
 }
 
 void main() {
-  Widget createTile(_FakeHealthSyncNotifier fake, {bool? waterEnabled}) {
+  Widget createTile(_FakeHealthSyncNotifier fake, {bool? samsungEnabled}) {
     return testApp(
       const Scaffold(body: HealthSyncSettingsTile()),
       overrides: [
         healthSyncProvider.overrideWith(() => fake),
-        samsungWaterEnabledProvider.overrideWith((ref) async => waterEnabled),
+        samsungHealthEnabledProvider.overrideWith((ref) async => samsungEnabled),
       ],
       locale: const Locale('en'),
     );
   }
 
-  testWidgets('shows the Samsung water switch only where it is supported', (tester) async {
+  testWidgets('shows the Samsung Health switch only where it is supported', (tester) async {
     await tester.pumpWidget(createTile(_FakeHealthSyncNotifier(null)));
     await tester.pumpAndSettle();
-    expect(find.text('Agua · Samsung Health'), findsNothing);
+    expect(find.text('Samsung Health'), findsNothing);
 
     await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(createTile(_FakeHealthSyncNotifier(null), waterEnabled: true));
+    await tester.pumpWidget(createTile(_FakeHealthSyncNotifier(null), samsungEnabled: true));
     await tester.pumpAndSettle();
-    final water = tester.widget<SwitchListTile>(
-      find.widgetWithText(SwitchListTile, 'Agua · Samsung Health'),
+    final samsung = tester.widget<SwitchListTile>(
+      find.widgetWithText(SwitchListTile, 'Samsung Health'),
     );
-    expect(water.value, isTrue);
+    expect(samsung.value, isTrue);
   });
 
   testWidgets('shows a snackbar when the permissions are denied', (tester) async {

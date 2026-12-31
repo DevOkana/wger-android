@@ -5,8 +5,8 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 
 // Used when the Samsung SDK, which cannot be redistributed, is not in libs/
-internal fun MainActivity.bindWater(messenger: BinaryMessenger) {
-    MethodChannel(messenger, "de.wger.flutter/samsung-water").setMethodCallHandler { _, result ->
-        result.error("Compilado sin el SDK de Samsung", null, null)
+internal fun MainActivity.bindSamsungHealth(messenger: BinaryMessenger) {
+    MethodChannel(messenger, "de.wger.flutter/samsung-health").setMethodCallHandler { _, result ->
+        result.error("no-sdk", null, null)
     }
 }

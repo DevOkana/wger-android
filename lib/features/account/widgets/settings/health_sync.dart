@@ -24,7 +24,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wger/core/formatting/formatting.dart';
 import 'package:wger/features/health/providers/health_repository.dart';
 import 'package:wger/features/health/providers/health_sync.dart';
-import 'package:wger/features/health/providers/samsung_water.dart';
+import 'package:wger/features/health/providers/samsung_health.dart';
 import 'package:wger/features/measurements/providers/measurement_repository.dart';
 import 'package:wger/l10n/generated/app_localizations.dart';
 
@@ -76,26 +76,27 @@ class _HealthSyncSettingsTileState extends ConsumerState<HealthSyncSettingsTile>
       );
     }
 
-    final waterEnabled = ref.watch(samsungWaterEnabledProvider).value;
+    final samsungEnabled = ref.watch(samsungHealthEnabledProvider).value;
 
     return Column(
       children: [
         ListTile(
           title: Text(i18n.health, style: Theme.of(context).textTheme.headlineSmall),
         ),
-        if (waterEnabled != null)
+        if (samsungEnabled != null)
           ValueListenableBuilder<String>(
-            valueListenable: waterStatus,
+            valueListenable: samsungHealthStatus,
             builder: (context, status, _) => SwitchListTile(
-              title: const Text('Agua · Samsung Health'),
+              title: const Text('Samsung Health'),
               subtitle: Text(
-                'Solo lectura. Importa los totales diarios en ml al sincronizar. $status',
+                'Agua, nutrición, composición corporal, actividad, temperatura, glucosa y '
+                'puntuaciones de sueño y energía. Solo lectura. $status',
               ),
-              value: waterEnabled,
+              value: samsungEnabled,
               onChanged: (value) async {
-                await syncSamsungWater(ref.read(measurementRepositoryProvider), enable: value);
+                await syncSamsungHealth(ref.read(measurementRepositoryProvider), enable: value);
                 if (mounted) {
-                  ref.invalidate(samsungWaterEnabledProvider);
+                  ref.invalidate(samsungHealthEnabledProvider);
                 }
               },
             ),

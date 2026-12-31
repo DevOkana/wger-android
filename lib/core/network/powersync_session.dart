@@ -22,6 +22,7 @@ import 'package:logging/logging.dart';
 import 'package:wger/core/shared_preferences.dart';
 import 'package:wger/database/powersync/powersync.dart';
 import 'package:wger/features/account/providers/timezone_sync.dart';
+import 'package:wger/features/health/providers/samsung_health.dart';
 import 'package:wger/powersync/sync_watchdog.dart';
 
 /// What a session change does to the local PowerSync database: disconnect it,
@@ -91,6 +92,7 @@ class PowerSyncSession {
     // must not inherit the health-sync opt-in and watermarks, a timezone marker
     // that would let the sync overwrite its chosen zone, or a running workout
     await PreferenceHelper.instance.clearHealthSyncPreferences();
+    await clearSamsungHealth();
     await PreferenceHelper.asyncPref.remove(reportedTimezonePrefKey);
     await PreferenceHelper.asyncPref.remove(PREFS_WORKOUT_PROGRESS);
   }

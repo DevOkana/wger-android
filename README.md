@@ -1,6 +1,6 @@
 ## Samsung Health · Agua
 
-Esta rama de pruebas añade la importación opcional del agua de Samsung Health en ml. Requiere Android 10 o superior, la categoría personalizada Agua en wger y acceso autorizado al SDK de Samsung. [Compilación, límites y verificación](SAMSUNG-WATER.md).
+Este fork añade la importación opcional de los datos de Samsung Health que no llegan por Health Connect: agua, nutrición, composición corporal, actividad, temperatura, glucosa y puntuaciones de sueño y energía. Requiere Android 10 o superior y acceso autorizado al SDK de Samsung. [Compilación, límites y verificación](SAMSUNG-HEALTH.md).
 
 # Mobile app for wger
 
