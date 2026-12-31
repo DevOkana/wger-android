@@ -24,6 +24,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wger/core/formatting/formatting.dart';
 import 'package:wger/features/health/providers/health_repository.dart';
 import 'package:wger/features/health/providers/health_sync.dart';
+import 'package:wger/features/health/providers/samsung_water.dart';
+import 'package:wger/features/measurements/providers/measurement_repository.dart';
 import 'package:wger/l10n/generated/app_localizations.dart';
 
 class HealthSyncSettingsTile extends ConsumerStatefulWidget {
@@ -79,6 +81,31 @@ class _HealthSyncSettingsTileState extends ConsumerState<HealthSyncSettingsTile>
         ListTile(
           title: Text(i18n.health, style: Theme.of(context).textTheme.headlineSmall),
         ),
+        if (supportsSamsungWater)
+          ValueListenableBuilder<String>(
+            valueListenable: waterStatus,
+            builder: (context, status, _) {
+              final repo = ref.read(measurementRepositoryProvider);
+              return FutureBuilder<bool>(
+                future: waterEnabled(repo),
+                builder: (context, snapshot) => SwitchListTile(
+                  title: const Text('Agua · Samsung Health'),
+                  subtitle: Text(
+                    'Solo lectura. Importa los totales diarios en ml al sincronizar. $status',
+                  ),
+                  value: snapshot.data ?? false,
+                  onChanged: snapshot.hasData
+                      ? (value) async {
+                          await syncSamsungWater(repo, enable: value);
+                          if (mounted) {
+                            setState(() {});
+                          }
+                        }
+                      : null,
+                ),
+              );
+            },
+          ),
         SwitchListTile(
           title: Text(i18n.healthSync),
           subtitle: Text(i18n.healthSyncDescription),

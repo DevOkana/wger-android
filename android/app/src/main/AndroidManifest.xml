@@ -30,6 +30,7 @@
     <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_HISTORY"/>
 
     <queries>
+        <package android:name="com.sec.android.app.shealth" />
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="https" />

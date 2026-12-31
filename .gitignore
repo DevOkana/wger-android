@@ -68,3 +68,6 @@ ios/Runner.app.dSYM.zip
 
 #Flutter Version Management
 .fvm/
+# Local Samsung SDK, never distribute in Git
+/android/app/libs/*.aar
+/android/.kotlin/
