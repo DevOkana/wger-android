@@ -30,6 +30,8 @@ jobs:
         uses: ./.github/actions/flutter-common
 
       - name: Test health sync
+        env:
+          TZ: Europe/Berlin # the DST tests need a zone that has it
         run: flutter test test/features/health
 
       - name: Build APK
