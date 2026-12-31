@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wger/features/health/providers/health_importer.dart';
 import 'package:wger/features/measurements/models/measurement_category.dart';
@@ -70,6 +71,12 @@ Future<bool> waterEnabled(MeasurementRepository repo) async {
     return false;
   }
 }
+
+/// Whether the import is switched on, null where Samsung Health does not exist
+final samsungWaterEnabledProvider = FutureProvider.autoDispose<bool?>(
+  (ref) async =>
+      supportsSamsungWater ? await waterEnabled(ref.watch(measurementRepositoryProvider)) : null,
+);
 
 bool _busy = false;
 Future<void> syncSamsungWater(MeasurementRepository repo, {bool? enable}) async {

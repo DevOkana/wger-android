@@ -76,35 +76,29 @@ class _HealthSyncSettingsTileState extends ConsumerState<HealthSyncSettingsTile>
       );
     }
 
+    final waterEnabled = ref.watch(samsungWaterEnabledProvider).value;
+
     return Column(
       children: [
         ListTile(
           title: Text(i18n.health, style: Theme.of(context).textTheme.headlineSmall),
         ),
-        if (supportsSamsungWater)
+        if (waterEnabled != null)
           ValueListenableBuilder<String>(
             valueListenable: waterStatus,
-            builder: (context, status, _) {
-              final repo = ref.read(measurementRepositoryProvider);
-              return FutureBuilder<bool>(
-                future: waterEnabled(repo),
-                builder: (context, snapshot) => SwitchListTile(
-                  title: const Text('Agua · Samsung Health'),
-                  subtitle: Text(
-                    'Solo lectura. Importa los totales diarios en ml al sincronizar. $status',
-                  ),
-                  value: snapshot.data ?? false,
-                  onChanged: snapshot.hasData
-                      ? (value) async {
-                          await syncSamsungWater(repo, enable: value);
-                          if (mounted) {
-                            setState(() {});
-                          }
-                        }
-                      : null,
-                ),
-              );
-            },
+            builder: (context, status, _) => SwitchListTile(
+              title: const Text('Agua · Samsung Health'),
+              subtitle: Text(
+                'Solo lectura. Importa los totales diarios en ml al sincronizar. $status',
+              ),
+              value: waterEnabled,
+              onChanged: (value) async {
+                await syncSamsungWater(ref.read(measurementRepositoryProvider), enable: value);
+                if (mounted) {
+                  ref.invalidate(samsungWaterEnabledProvider);
+                }
+              },
+            ),
           ),
         SwitchListTile(
           title: Text(i18n.healthSync),
