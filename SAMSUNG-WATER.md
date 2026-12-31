@@ -11,7 +11,7 @@ flutter pub get
 flutter build apk --debug --target-platform android-arm64
 ```
 
-La compilación genera una app local de prueba llamada wger Agua. Para comprobar solo la lógica de importación usar flutter test test/features/health.
+La compilación genera una app local de prueba llamada wger - debug. Para comprobar solo la lógica de importación usar flutter test test/features/health.
 
 El paquete de depuración de wger tiene el sufijo .debug. Conservar la app oficial y sus datos. Verificar permisos y conexión al servidor desde el dispositivo físico antes de activar la prueba. No activar en paralelo dos importadores de Health Connect sobre la misma cuenta. Samsung exige permisos y autorización de la app. El conector solicita solo lectura de WATER_INTAKE.
 
@@ -23,7 +23,7 @@ El conector consulta el día local y los seis anteriores. Guarda el total por d�
 
 Las versiones del fork son etiquetas SemVer con prefijo `v` (por ejemplo `v2.2.0-beta.1`); las etiquetas sin prefijo son de wger. La etiqueta fija el nombre de versión y el número de commits fija el versionCode, sin tocar `pubspec.yaml`.
 
-Al subir la etiqueta, el workflow `wger Agua` analiza, prueba y compila en los runners de GitHub. Si todo pasa, crea la release. No usa secretos: su APK es solo de comprobación, con firma de depuración y sin el SDK de Samsung.
+Al subir la etiqueta, el workflow `wger` analiza, prueba y compila en los runners de GitHub. Si todo pasa, crea la release. No usa secretos: su APK es solo de comprobación, con firma de depuración y sin el SDK de Samsung.
 
 Un equipo propio detecta la release, compila la APK con el SDK, la firma y la sube a una tienda F-Droid privada. El SDK, la clave de firma y el token de la tienda están solo en ese equipo. Esa APK no se adjunta a la release porque contiene el SDK. La versión publicada usa el identificador `de.wger.flutter.agua`.
 

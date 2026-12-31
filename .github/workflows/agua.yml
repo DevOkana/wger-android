@@ -1,4 +1,4 @@
-name: wger Agua
+name: wger
 on:
   push:
     branches: [ master ]
@@ -72,5 +72,5 @@ jobs:
         run: |
           prerelease=()
           [[ "$TAG" != *-* ]] || prerelease=(--prerelease)
-          gh release create "$TAG" --repo "$REPO" --verify-tag --title "wger Agua $TAG" \
+          gh release create "$TAG" --repo "$REPO" --verify-tag --title "wger $TAG" \
             --notes "APK disponible en la tienda F-Droid privada." "${prerelease[@]}"

@@ -70,7 +70,7 @@ android {
         release {
             // Own application id, so this fork installs next to the official app
             applicationIdSuffix ".agua"
-            resValue "string", "app_name", "wger Agua"
+            resValue "string", "app_name", "wger"
             // Without the private key (e.g. in GitHub Actions), sign with the debug one
             signingConfig keystoreProperties['storeFile'] ? signingConfigs.release : signingConfigs.debug
         }
@@ -79,7 +79,7 @@ android {
             // installed release one on the same device. The launcher icon keeps
             // the wger logo on a different background, see src/debug/res
             applicationIdSuffix ".debug"
-            resValue "string", "app_name", "wger Agua"
+            resValue "string", "app_name", "wger - debug"
         }
     }
 }
